@@ -1,0 +1,472 @@
+<title>Дохід косметолога</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: жива фінмодель — ліворуч вхідні рядки, праворуч воронка і головне число */
+  :root {
+    --bg: #120a0d;
+    --text: #ecd9de;
+    --head: #fdeef1;
+    --gold: #E7C57C;
+    --gold-deep: #C9A24A;
+    --panel: #1c1015;
+    --muted: #9a7d84;
+    --line: rgba(231, 197, 124, 0.15);
+    --line-dash: rgba(231, 197, 124, 0.13);
+    --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+
+  .calc {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.45;
+    min-height: 100%;
+    padding-block: 32px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--head);
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.15;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 62ch;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 20px 16px;
+    min-width: 0;
+  }
+
+  .group-title {
+    margin: 18px 0 4px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .group-title:first-child { margin-top: 0; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line-dash);
+  }
+
+  .row:last-child { border-bottom: 0; }
+
+  .row label,
+  .row .lbl {
+    font-size: 15px;
+    color: var(--text);
+    min-width: 0;
+  }
+
+  .row .hint {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .field input {
+    width: 92px;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--head);
+    font: 600 16px var(--font);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    -moz-appearance: textfield;
+  }
+
+  .field input::-webkit-outer-spin-button,
+  .field input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .field input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  .unit {
+    width: 34px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .val {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--head);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .val.minus { color: var(--muted); }
+
+  .total {
+    margin-top: 16px;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .total-label {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .big {
+    margin: 4px 0 0;
+    font-size: clamp(40px, 7vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: var(--gold);
+    -webkit-text-fill-color: transparent;
+  }
+
+  .year {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .year b {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .accents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .chip {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .chip .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip .cap {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .goal {
+    margin-top: 16px;
+  }
+
+  .goal-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .goal-head b { color: var(--text); }
+
+  .bar {
+    height: 10px;
+    border-radius: 99px;
+    background: rgba(231, 197, 124, 0.12);
+    overflow: hidden;
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+    transition: width 0.4s ease;
+  }
+
+  .now {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .now b {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .warm {
+    margin: 12px 0 0;
+    font-size: 16px;
+    color: var(--head);
+  }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 420px) {
+    .panel { padding: 16px 14px 12px; }
+    .field input { width: 80px; }
+    .accents { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar span { transition: none; }
+  }
+</style>
+
+<div class="calc">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Ваша модель доходу</p>
+      <h1>Скільки Ви можете заробляти на ін'єкціях</h1>
+      <p class="lead">Вписуємо Ваші цифри — і одразу бачимо кожен крок розрахунку. Нічого не приховано, кожне число можна змінити.</p>
+    </header>
+
+    <div class="grid">
+      <!-- ВХІДНІ -->
+      <section class="panel" aria-label="Вхідні дані">
+        <p class="group-title">Зараз</p>
+        <div class="row">
+          <label for="nowPatients">Пацієнтів на тиждень</label>
+          <div class="field"><input id="nowPatients" type="number" min="0" step="1" value="8" inputmode="decimal"><span class="unit">шт</span></div>
+        </div>
+        <div class="row">
+          <label for="nowCheck">Середній чек зараз</label>
+          <div class="field"><input id="nowCheck" type="number" min="0" step="1" value="60" inputmode="decimal"><span class="unit">€</span></div>
+        </div>
+
+        <p class="group-title">Ваш графік</p>
+        <div class="row">
+          <label for="days">Робочих днів на тиждень</label>
+          <div class="field"><input id="days" type="number" min="0" max="7" step="1" value="4" inputmode="decimal"><span class="unit">дн</span></div>
+        </div>
+        <div class="row">
+          <label for="perDay">Пацієнтів на день</label>
+          <div class="field"><input id="perDay" type="number" min="0" step="1" value="3" inputmode="decimal"><span class="unit">шт</span></div>
+        </div>
+        <div class="row">
+          <label for="weeks">Тижнів роботи на місяць</label>
+          <div class="field"><input id="weeks" type="number" min="0" max="5" step="0.5" value="4" inputmode="decimal"><span class="unit">тиж</span></div>
+        </div>
+
+        <p class="group-title">Нові процедури</p>
+        <div class="row">
+          <label for="injShare">Частка ін'єкційних процедур<span class="hint">губи, ботокс, біо, мезо</span></label>
+          <div class="field"><input id="injShare" type="number" min="0" max="100" step="5" value="60" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+        <div class="row">
+          <label for="injPrice">Ціна ін'єкційної процедури</label>
+          <div class="field"><input id="injPrice" type="number" min="0" step="5" value="150" inputmode="decimal"><span class="unit">€</span></div>
+        </div>
+        <div class="row">
+          <label for="otherPrice">Ціна інших процедур</label>
+          <div class="field"><input id="otherPrice" type="number" min="0" step="5" value="60" inputmode="decimal"><span class="unit">€</span></div>
+        </div>
+        <div class="row">
+          <label for="cost">Препарати і матеріали<span class="hint">від суми чека</span></label>
+          <div class="field"><input id="cost" type="number" min="0" max="100" step="5" value="25" inputmode="decimal"><span class="unit">%</span></div>
+        </div>
+      </section>
+
+      <!-- РЕЗУЛЬТАТ -->
+      <section class="panel" aria-label="Розрахунок" aria-live="polite">
+        <p class="group-title">Розрахунок крок за кроком</p>
+        <div class="row"><span class="lbl">Пацієнтів на місяць</span><span class="val" id="rPatients">—</span></div>
+        <div class="row"><span class="lbl">З них ін'єкційних</span><span class="val" id="rInj">—</span></div>
+        <div class="row"><span class="lbl">Інших процедур</span><span class="val" id="rOther">—</span></div>
+        <div class="row"><span class="lbl">Виручка з ін'єкцій</span><span class="val" id="rInjRev">—</span></div>
+        <div class="row"><span class="lbl">Виручка з інших процедур</span><span class="val" id="rOtherRev">—</span></div>
+        <div class="row"><span class="lbl">Разом виручка</span><span class="val" id="rRev">—</span></div>
+        <div class="row"><span class="lbl">Мінус препарати і матеріали</span><span class="val minus" id="rCost">—</span></div>
+
+        <div class="total">
+          <p class="total-label">Потенційний дохід на місяць</p>
+          <p class="big" id="rNet">—</p>
+          <p class="year">На рік: <b id="rYear">—</b></p>
+
+          <div class="accents">
+            <div class="chip">
+              <div class="num" id="rMult">—</div>
+              <div class="cap">до того, що є зараз</div>
+            </div>
+            <div class="chip">
+              <div class="num" id="rPerPatient">—</div>
+              <div class="cap">чистими з одного пацієнта</div>
+            </div>
+          </div>
+
+          <div class="goal">
+            <div class="goal-head"><span>Мета 2 000 € на місяць</span><b id="rGoal">—</b></div>
+            <div class="bar"><span id="rBar"></span></div>
+          </div>
+
+          <p class="now">Зараз: <b id="rNow">—</b> на місяць</p>
+          <p class="warm" id="rWarm">Це реально, і ближче, ніж здається.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var ids = ["nowPatients", "nowCheck", "days", "perDay", "weeks",
+               "injShare", "injPrice", "otherPrice", "cost"];
+
+    function num(id) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+
+    function fmt(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function eur(n) {
+      return fmt(n) + " €";
+    }
+
+    function set(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    function calc() {
+      var share = Math.min(num("injShare"), 100) / 100;
+      var cost = Math.min(num("cost"), 100) / 100;
+      var weeks = num("weeks");
+
+      var patients = num("days") * num("perDay") * weeks;
+      var inj = patients * share;
+      var other = patients - inj;
+      var injRev = inj * num("injPrice");
+      var otherRev = other * num("otherPrice");
+      var rev = injRev + otherRev;
+      var costSum = rev * cost;
+      var net = rev - costSum;
+      var year = net * 12;
+
+      var nowRev = num("nowPatients") * weeks * num("nowCheck");
+      var nowNet = nowRev * (1 - cost);
+
+      set("rPatients", fmt(patients));
+      set("rInj", fmt(inj));
+      set("rOther", fmt(other));
+      set("rInjRev", eur(injRev));
+      set("rOtherRev", eur(otherRev));
+      set("rRev", eur(rev));
+      set("rCost", "− " + eur(costSum));
+      set("rNet", eur(net));
+      set("rYear", eur(year));
+      set("rNow", eur(nowNet));
+      set("rPerPatient", patients > 0 ? eur(net / patients) : "—");
+
+      if (nowNet > 0) {
+        var m = net / nowNet;
+        set("rMult", "× " + (m >= 10 ? Math.round(m) : m.toFixed(1).replace(".", ",")));
+      } else {
+        set("rMult", "старт");
+      }
+
+      var pct = Math.min(net / 2000 * 100, 100);
+      document.getElementById("rBar").style.width = pct + "%";
+      set("rGoal", net >= 2000 ? "досягнуто" : Math.round(pct) + "%");
+
+      var warm;
+      if (net >= 2000) {
+        warm = "Ваш графік уже веде до мети. Тепер справа у впевненій техніці і потоці пацієнтів.";
+      } else if (net >= 1000) {
+        warm = "До мети зовсім близько: ще кілька ін'єкційних пацієнтів на тиждень.";
+      } else {
+        warm = "Кожен новий ін'єкційний пацієнт помітно підіймає цю цифру. Почнемо з першого кроку.";
+      }
+      set("rWarm", warm);
+    }
+
+    ids.forEach(function (id) {
+      document.getElementById(id).addEventListener("input", calc);
+    });
+
+    calc();
+  })();
+</script>

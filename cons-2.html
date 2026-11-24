@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!--
+  ПЕРЕД ЗАЛИВКОЮ НА LOVABLE:
+  1. hero.webp — фото цільової (косметолог), до 1600px, до 300 КБ
+  2. expert.webp — фото експерта (Doctor MIRA)
+  3. BOT_LINK і GIFT_LINK — посилання для нецільових, додаються пізніше
+  4. FB_PIXEL_ID — ID пікселя Facebook; подія Lead викликається на боці Lovable
+  5. Вибір часу (календар) підключається на Lovable — у цьому файлі календаря немає
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Безкоштовний розбір для косметолога — Doctor MIRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Facebook Pixel — заміни FB_PIXEL_ID на свій -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','FB_PIXEL_ID'); fbq('track','PageView');
+</script>
+<style>
+  :root{
+    --bg:#1A0F14; --surface:#2A1F1F; --line:#432630; --text:#F7EDEF; --muted:#C1A3AC;
+    --accent:#E7C57C; --accent-2:#D9A441;
+    --fs-xs:clamp(13.5px,.12vw + 13px,15px);
+    --fs-sm:clamp(16px,.2vw + 15.4px,17.5px);
+    --fs-md:clamp(17px,.3vw + 16.2px,20px);
+    --fs-lg:clamp(19px,.6vw + 17.4px,24px);
+    --h3:clamp(17.5px,.5vw + 16.5px,22px);
+    --h2:clamp(26px,2.1vw + 17px,46px);
+    --h1:clamp(30px,2.1vw + 19px,50px);
+    --display:clamp(66px,12vw,168px);
+    --sp-2:clamp(8px,.6vw,12px); --sp-3:clamp(12px,1vw,18px); --sp-4:clamp(16px,1.5vw,26px);
+    --sp-5:clamp(24px,2.2vw,38px); --sp-6:clamp(32px,3.2vw,56px); --sp-7:clamp(44px,5vw,80px);
+    --shadow-md:0 2px 6px rgba(10,4,7,.3), 0 18px 40px rgba(10,4,7,.45);
+    --shadow-lg:0 6px 16px rgba(10,4,7,.4), 0 40px 90px rgba(10,4,7,.55);
+  }
+  *{min-width:0}
+  html,body{max-width:100%; overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:var(--fs-sm);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;text-wrap:balance;margin:0}
+  h1{font-size:var(--h1);line-height:1.08} h2{font-size:var(--h2);line-height:1.12} h3{font-size:var(--h3);line-height:1.2}
+  p{margin:0}
+  .wrap{width:min(1180px,100% - clamp(32px,8vw,110px));margin-inline:auto}
+  section{padding-block:var(--sp-7)}
+  .surf{background:var(--surface)}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-family:Manrope}
+  .num{font-weight:800;letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--accent)}
+  .lead-p{font-size:var(--fs-md);color:var(--muted);margin-top:var(--sp-3);max-width:46ch}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;cursor:pointer;border:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1A0F14;font-family:Manrope;font-weight:800;font-size:var(--fs-sm);
+    padding-inline:clamp(24px,2.2vw,34px);min-height:clamp(52px,4.4vw,60px);border-radius:999px;line-height:1;text-decoration:none}
+  .btn:active{transform:scale(.98)}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp-4)}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:var(--fs-xs);white-space:nowrap;color:var(--text)}
+  .pill i{width:22px;height:22px;border-radius:50%;background:rgba(231,197,124,.14);display:inline-flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+  .pill i svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .pill.gift{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1A0F14;border-color:transparent;font-weight:800}
+  .pill.gift i{background:rgba(26,15,20,.15);color:#1A0F14}
+  .free{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#1A0F14;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-left:10px}
+
+  /* hero */
+  .hero{min-height:100svh;display:grid;align-items:center;padding-block:var(--sp-6)}
+  @media(min-width:960px){.hero-in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);gap:clamp(28px,3.4vw,56px);align-items:stretch}}
+  .hero-photo{position:relative;overflow:hidden;height:100%;min-height:clamp(300px,54svh,520px);border-radius:24px;border:1px solid var(--line);
+    background:radial-gradient(120% 120% at 70% 20%,rgba(231,197,124,.16),transparent 60%),var(--surface);
+    display:flex;align-items:flex-end;padding:20px}
+  .hero-photo .ph{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:var(--fs-xs)}
+  .hero-photo .ph svg{width:26px;height:26px;stroke:var(--accent);stroke-width:1.6;fill:none}
+  .head{max-width:56ch}
+  .head h1{max-width:none}
+
+  /* pain grid */
+  .grid{display:grid;grid-template-columns:1fr;gap:var(--sp-3)}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1040px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--sp-4);box-shadow:var(--shadow-md)}
+  .card .ic{width:40px;height:40px;border-radius:12px;background:rgba(231,197,124,.12);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:12px}
+  .card .ic svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .card p{font-size:var(--fs-sm)}
+
+  /* signature */
+  .sign{text-align:center}
+  .sign .big{font-family:"Playfair Display",serif;font-size:var(--display);line-height:.9;font-weight:700;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sign .slog{font-size:var(--fs-lg);color:var(--text);margin-top:var(--sp-3);max-width:20ch;margin-inline:auto;text-wrap:balance}
+  .sign .sub{color:var(--muted);margin-top:var(--sp-2)}
+
+  /* timeline */
+  .tl{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-5)}
+  .tl-row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:var(--sp-4)}
+  .tl-time{display:inline-flex;align-items:center;justify-content:center;background:rgba(231,197,124,.12);color:var(--accent);border-radius:999px;padding:8px 14px;font-weight:800;font-size:var(--fs-xs);white-space:nowrap}
+  .tl-row h3{margin-bottom:4px}
+  .tl-row p{color:var(--muted);font-size:var(--fs-sm)}
+  .tl-sum{text-align:center;color:var(--muted);font-size:var(--fs-xs);margin-top:var(--sp-3)}
+
+  /* take list */
+  .take{list-style:none;padding:0;margin:var(--sp-5) 0 0;display:grid;grid-template-columns:1fr;gap:var(--sp-3);counter-reset:t}
+  @media(min-width:640px){.take{grid-template-columns:repeat(2,minmax(0,1fr)) }}
+  .take li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding-block:10px;border-bottom:1px dashed var(--line)}
+  .take li::before{content:counter(t,decimal-leading-zero);font-weight:800;letter-spacing:.1em;color:var(--accent);font-variant-numeric:tabular-nums;font-size:var(--fs-sm)}
+  .take li span{font-size:var(--fs-sm)}
+
+  /* expert */
+  .exp{display:grid;grid-template-columns:1fr;gap:var(--sp-5);align-items:center}
+  @media(min-width:760px){.exp{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)}}
+  .exp-photo{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:radial-gradient(120% 120% at 60% 30%,rgba(231,197,124,.18),transparent 60%),var(--surface);display:flex;align-items:flex-end;justify-content:center;padding:18px;max-width:320px;margin-inline:auto;width:100%}
+  .exp-photo .ph{color:var(--muted);font-size:var(--fs-xs);display:flex;align-items:center;gap:8px}
+  .exp-photo .ph svg{width:24px;height:24px;stroke:var(--accent);stroke-width:1.6;fill:none}
+  .facts{list-style:none;padding:0;margin:var(--sp-4) 0 0;display:flex;flex-direction:column;gap:12px}
+  .facts li{display:flex;align-items:center;gap:12px;font-size:var(--fs-md)}
+  .facts li svg{width:20px;height:20px;stroke:var(--accent);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  /* not for you */
+  .wide{max-width:760px;margin-inline:auto;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:var(--sp-6)}
+  .wide p{color:var(--muted);margin-top:var(--sp-3)}
+  .wide .btn{margin-top:var(--sp-5)}
+
+  /* final */
+  .final{text-align:center}
+  .final p{color:var(--muted);margin-top:var(--sp-3);max-width:40ch;margin-inline:auto}
+  .final .btn{margin-top:var(--sp-5)}
+
+  /* floating */
+  .float{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;align-items:center;padding:0 16px calc(14px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+  .float.on{opacity:1;transform:none}
+  .float .bonus{pointer-events:auto;background:#241518;border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:7px 16px 13px;margin-bottom:-9px;z-index:1;box-shadow:var(--shadow-md)}
+  .float .fbtn{pointer-events:auto;position:relative;z-index:2;animation:halo 6s ease-in-out 2s infinite}
+  @keyframes halo{0%,70%,100%{box-shadow:var(--shadow-lg),0 0 0 0 rgba(231,197,124,.0)}85%{box-shadow:var(--shadow-lg),0 0 22px 6px rgba(231,197,124,.45)}}
+
+  /* quiz modal */
+  .ov{position:fixed;inset:0;z-index:60;background:rgba(10,4,7,.72);display:none;align-items:center;justify-content:center;padding:16px}
+  .ov.on{display:flex}
+  .modal{width:100%;max-width:460px;max-height:92svh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,28px);box-shadow:var(--shadow-lg)}
+  .modal .top{font-size:var(--fs-xs);color:var(--muted);margin-bottom:16px;line-height:1.4}
+  .modal .top b{color:var(--accent)}
+  .prog{display:flex;gap:6px;margin-bottom:16px}
+  .prog i{height:4px;flex:1;border-radius:3px;background:var(--line)}
+  .prog i.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .qh{font-family:"Playfair Display",serif;font-size:clamp(20px,4.4vw,24px);margin-bottom:16px;text-wrap:balance}
+  .qopts{display:flex;flex-direction:column;gap:10px}
+  .qopt{text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:Manrope;font-size:var(--fs-sm);font-weight:600;padding:15px 16px;min-height:52px;display:flex;align-items:center;gap:10px;animation:qin .45s ease backwards}
+  .qopt:hover{border-color:var(--accent)}
+  .qopt .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));flex-shrink:0}
+  @keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .qback{margin-top:16px;background:none;border:none;color:var(--muted);font-family:Manrope;font-size:var(--fs-xs);cursor:pointer;padding:6px 0}
+  .res{text-align:center}
+  .res .ic{font-size:44px;margin-bottom:8px}
+  .res h3{font-size:clamp(22px,5vw,26px);margin-bottom:8px}
+  .res p{color:var(--muted);font-size:var(--fs-sm);margin-bottom:18px}
+  .res .btn{width:100%}
+  .res .cal{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:var(--fs-xs);margin-top:12px}
+  .close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+  .modal{position:relative}
+  @media(max-width:959px){
+    .hero{min-height:auto;padding-block:var(--sp-6)}
+    .hero-photo{min-height:200px;margin-top:var(--sp-4)}
+    .pills{gap:7px}
+    .pill{padding:7px 11px;font-size:12.5px}
+    .pill i{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="head">
+      <div><span class="eyebrow">Для косметологів</span><span class="free">Безкоштовно</span></div>
+      <h1 style="margin-top:var(--sp-3)">Перші пацієнти без страху продавати себе</h1>
+      <p class="lead-p">За 1 годину складемо покроковий план, як вам отримати перших пацієнтів — навіть якщо зараз записів майже немає і страшно називати ціну.</p>
+      <div class="pills">
+        <span class="pill"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>1 година</span>
+        <span class="pill"><i><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>Покроковий план</span>
+        <span class="pill gift"><i><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7V3M8 7a2.5 2.5 0 0 1 0-4c2 0 4 4 4 4M16 7a2.5 2.5 0 0 0 0-4c-2 0-4 4-4 4"/></svg></i>+ бонус</span>
+      </div>
+      <div style="margin-top:var(--sp-6);text-align:center"><button class="btn js-open">Записатися на розбір</button></div>
+    </div>
+    <div class="hero-photo"><img src="hero.webp" alt="Журнал записів косметолога: сторінка «Записи» порожня" style="width:100%;height:100%;object-fit:cover;border-radius:24px;position:absolute;inset:0"></div>
+  </div>
+</section>
+
+<!-- 2. PAIN -->
+<section class="surf">
+  <div class="wrap">
+    <span class="eyebrow">Це для вас, якщо</span>
+    <h2 style="margin-top:8px">Знайомо хоча б одне?</h2>
+    <div class="grid grid-3" style="margin-top:var(--sp-5)">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M19 9l-5 5-3-3-4 4"/></svg></div><p>Пацієнтів майже немає, а реклама не рятує</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><p>Соромно називати ціну і страшно підняти прайс</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M17.5 6.5h.01"/></svg></div><p>Не знаєте, що писати в Instagram, щоб писали вам</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div><p>Працюєте багато, а заробляєте мало</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><p>Все на удачу — немає системи записів</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="3"/></svg></div><p>Хочете стабільний дохід, а не «то густо, то пусто»</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SIGNATURE -->
+<section>
+  <div class="wrap sign">
+    <div class="big">€2000</div>
+    <p class="slog">Усі гроші — в руках косметолога</p>
+    <p class="sub">Стільки реально заробляти вже цього року — потрібні система і впевненість</p>
+  </div>
+</section>
+
+<!-- 4. CONSULT TIMELINE -->
+<section class="surf">
+  <div class="wrap">
+    <span class="eyebrow">Що буде на розборі</span>
+    <h2 style="margin-top:8px">1 година, яка міняє дохід</h2>
+    <div class="tl">
+      <div class="tl-row"><span class="tl-time">15 хв</span><div><h3>Розбір ситуації</h3><p>Де ви зараз і де саме втрачаються гроші та пацієнти</p></div></div>
+      <div class="tl-row"><span class="tl-time">20 хв</span><div><h3>Точки росту</h3><p>Що саме приведе вам пацієнтів і дасть підняти прайс</p></div></div>
+      <div class="tl-row"><span class="tl-time">20 хв</span><div><h3>Покроковий план</h3><p>Чіткі кроки, що робити вже з завтрашнього дня</p></div></div>
+      <div class="tl-row"><span class="tl-time">5 хв</span><div><h3>Ваші питання</h3><p>Відповім на все, що важливо саме для вас</p></div></div>
+    </div>
+    <p class="tl-sum">Разом — 60 хвилин, безкоштовно</p>
+  </div>
+</section>
+
+<!-- 5. WHAT YOU TAKE -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Що ви заберете</span>
+    <h2 style="margin-top:8px">З розбору ви підете з цим</h2>
+    <ol class="take">
+      <li><span>Покроковий план перших пацієнтів</span></li>
+      <li><span>Розуміння, чому зараз немає записів</span></li>
+      <li><span>Як називати свою ціну без страху</span></li>
+      <li><span>Що писати в Instagram, щоб писали вам</span></li>
+      <li><span>Подарунок «15 відповідей у директі»</span></li>
+      <li><span>Впевненість, що робити далі</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. EXPERT -->
+<section class="surf">
+  <div class="wrap exp">
+    <div class="exp-photo" style="overflow:hidden;padding:0"><img src="expert.webp" alt="Doctor MIRA — косметолог-інʼєкціоніст" style="width:100%;height:100%;object-fit:cover;object-position:52% 25%;border-radius:50%"></div>
+    <div>
+      <span class="eyebrow">Хто проводить</span>
+      <h2 style="margin-top:8px">Doctor MIRA</h2>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>10 років у професії</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>6 років навчаю косметологів</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>5000+ пацієнтів</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Створила власний бренд і школу Doctor MIRA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. NOT FOR YOU -->
+<section>
+  <div class="wrap">
+    <div class="wide">
+      <span class="eyebrow">Чесно: кому не підійде</span>
+      <h2 style="margin-top:8px">Це не «чарівна таблетка»</h2>
+      <p>Якщо ви шукаєте результат без жодних дій — розбір буде марним. Він для тих, хто готовий впроваджувати і хоче вийти на стабільний дохід.</p>
+      <button class="btn js-open">Це про мене — записатися</button>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL -->
+<section class="surf">
+  <div class="wrap final">
+    <span class="eyebrow">Залишилось записатися</span>
+    <h2 style="margin-top:8px">Одна година може змінити ваш дохід</h2>
+    <p>Безкоштовно, з планом на руках і подарунком. Кількість місць на тиждень обмежена.</p>
+    <button class="btn js-open">Записатися на безкоштовний розбір</button>
+  </div>
+</section>
+
+<!-- FLOATING -->
+<div class="float" id="float">
+  <div class="bonus">🎁 Бонус кожному</div>
+  <button class="btn fbtn js-open">Записатися на розбір</button>
+</div>
+
+<!-- QUIZ -->
+<div class="ov" id="ov">
+  <div class="modal" id="modal">
+    <button class="close" id="close" aria-label="Закрити">×</button>
+    <div class="top">Для запису на розбір та отримання подарунка <b>«15 відповідей у директі»</b> дайте відповідь на кілька питань</div>
+    <div id="qbody"></div>
+  </div>
+</div>
+
+<script>
+  var QZ=[
+    {q:"Скільки у вас зараз записів?",o:["Майже немає","Нестабільно — то густо, то пусто","Стабільно, але хочу більше"]},
+    {q:"Що найбільше заважає?",o:["Не вмію себе продавати","Боюся підняти ціну","Не знаю, де брати пацієнтів","Немає системи"]},
+    {q:"Чого хочете найбільше?",o:["Стабільний потік пацієнтів","Вийти на дохід від €2000","Впевненості і цінувати себе"]},
+    {q:"Скільки заробляєте зараз на місяць?",o:["до €500","€500–1000","€1000–2000","понад €2000"]},
+    {q:"Чи готові вкласти час і гроші в рішення, якщо побачите чіткий покроковий план?",o:["Так","Так, якщо буде розстрочка","Поки ні, просто шукаю інформацію"],qual:true}
+  ];
+  var BOT_LINK="BOT_LINK";
+  var GIFT_LINK="GIFT_LINK";
+
+  var lead={answers:{q1:"",q2:"",q3:"",q4:"",q5:""},segment:"",niche:"kosmetologi-dohid",utm:{},createdAt:""};
+  try{var p=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){if(p.get(k))lead.utm[k]=p.get(k)});}catch(e){}
+
+  async function sendLead(l){ if(window.sendLead) return window.sendLead(l); console.log("LEAD:", l); }
+  window.trackLead=function(lead){
+    if(window.fbq) fbq('track','Lead',{content_name:'Запис на консультацію',content_category:lead.niche,lead_segment:lead.segment});
+  };
+
+  var ov=document.getElementById('ov'),qbody=document.getElementById('qbody');
+  var step=0,ans=[];
+  function openQuiz(){step=0;ans=[];ov.classList.add('on');render();}
+  function closeQuiz(){ov.classList.remove('on');}
+  function render(){
+    var Q=QZ[step],h='<div class="prog">';
+    for(var i=0;i<QZ.length;i++)h+='<i class="'+(i<=step?'on':'')+'"></i>';
+    h+='</div><div class="qh">'+Q.q+'</div><div class="qopts">';
+    for(var j=0;j<Q.o.length;j++)h+='<button class="qopt" style="animation-delay:'+(j*60)+'ms" data-i="'+j+'"><span class="dot"></span>'+Q.o[j]+'</button>';
+    h+='</div>';
+    if(step>0)h+='<button class="qback" id="qback">‹ Назад</button>';
+    qbody.innerHTML=h;
+    var b=qbody.querySelectorAll('.qopt');
+    for(var k=0;k<b.length;k++)b[k].onclick=function(){pick(parseInt(this.getAttribute('data-i'),10));};
+    if(step>0)document.getElementById('qback').onclick=function(){step--;ans.pop();render();};
+  }
+  function pick(i){
+    ans[step]=i; lead.answers["q"+(step+1)]=QZ[step].o[i];
+    if(step<QZ.length-1){step++;render();}
+    else finish();
+  }
+  function finish(){
+    var last=ans[QZ.length-1];
+    var qualified=(last===0||last===1);
+    lead.segment=qualified?"qualified":"warm";
+    lead.createdAt=new Date().toISOString();
+    sendLead(lead);
+    var h;
+    if(qualified){
+      window.trackLead(lead);
+      h='<div class="res"><div class="ic">✨</div><h3>Чудово! Тепер оберіть зручний час</h3><p>Ваш розбір і подарунок уже закріплені за вами. Залишилось обрати час.</p>'+
+        '<div class="cal">📅 Тут буде вибір дати й часу — підключається на Lovable</div></div>';
+    } else {
+      h='<div class="res"><div class="ic">🎁</div><h3>Подарунок ваш!</h3><p>Забирайте «15 відповідей у директі» — відкриється одразу.</p>'+
+        '<a class="btn" href="'+BOT_LINK+'" target="_blank" rel="noopener">Забрати подарунок</a></div>';
+    }
+    qbody.innerHTML=h;
+  }
+  var opEls=document.querySelectorAll('.js-open');
+  for(var e=0;e<opEls.length;e++)opEls[e].onclick=openQuiz;
+  document.getElementById('close').onclick=closeQuiz;
+  ov.onclick=function(ev){if(ev.target===ov)closeQuiz();};
+
+  // floating reveal
+  var fl=document.getElementById('float');
+  function onScroll(){ if(window.scrollY>window.innerHeight*.6) fl.classList.add('on'); else fl.classList.remove('on'); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
