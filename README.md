@@ -2,7 +2,7 @@
 https://edtech-stars.com.ua/ai-chepik-dia
 # Мои страницы
 
-- [Диагностика](https://miroslavaverba838-cell.github.io/mira-site/диагностика.html)
+- [Диагностика](https://miroslavaverba838-cell.github.io/mira-site/diagnostika.html)
 - [Консультация](https://miroslavaverba838-cell.github.io/mira-site/cons-2.html)
 - [Доход косметолога](https://miroslavaverba838-cell.github.io/mira-site/dohid-kosmetologa.html)
 - [15 ответов](https://miroslavaverba838-cell.github.io/mira-site/15-vidpovidej-u-dyrekti.html)
